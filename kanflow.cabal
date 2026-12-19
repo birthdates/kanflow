@@ -1,0 +1,63 @@
+cabal-version:      3.0
+name:               kanflow
+version:            0.1.0.0
+synopsis:           Fast, zero-dependency terminal Kanban board and workflow manager in Haskell
+description:
+    Kanflow is a keyboard-driven, interactive terminal Kanban board built in pure Haskell
+    using only GHC boot libraries. Features undo/redo, live search, 4 built-in themes,
+    JSON persistence, Markdown export, scriptable CLI subcommands, and reproducible benchmarks.
+license:            GPL-3.0-only
+license-file:       LICENSE
+author:             birthdates
+maintainer:         birthdates@users.noreply.github.com
+category:           Productivity
+build-type:         Simple
+extra-doc-files:    README.md
+
+common warnings
+    ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wpartial-fields -Wredundant-constraints
+
+library
+    import:           warnings
+    exposed-modules:
+        Kanflow.Types
+        Kanflow.Theme
+        Kanflow.Engine
+        Kanflow.Store
+        Kanflow.Markdown
+        Kanflow.Tui
+    build-depends:
+        base >=4.16 && <5,
+        containers >=0.6,
+        directory >=1.3,
+        filepath >=1.4,
+        time >=1.11,
+        unix >=2.7,
+        deepseq >=1.4
+    hs-source-dirs:   src
+    default-language: Haskell2010
+
+executable kanflow
+    import:           warnings
+    main-is:          Main.hs
+    build-depends:
+        base >=4.16 && <5,
+        kanflow,
+        directory >=1.3,
+        filepath >=1.4,
+        time >=1.11
+    hs-source-dirs:   app
+    default-language: Haskell2010
+    ghc-options:      -threaded -rtsopts -with-rtsopts=-N
+
+test-suite kanflow-test
+    import:           warnings
+    default-language: Haskell2010
+    type:             exitcode-stdio-1.0
+    hs-source-dirs:   test
+    main-is:          Main.hs
+    build-depends:
+        base >=4.16 && <5,
+        kanflow,
+        directory >=1.3,
+        filepath >=1.4
